@@ -1,1 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELITE MOTORS — Luxury Cars</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #080808;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,8,8,0.96);
+    border-bottom: 1px solid #222;
+    padding: 18px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #d4af37;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d4af37;
+}
+
+.cart-button {
+    border: 1px solid #d4af37;
+    background: transparent;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.cart-button:hover {
+    background: #d4af37;
+    color: #000;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 20px;
+    background:
+        radial-gradient(circle at center, #222 0%, #080808 60%);
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 90px);
+    letter-spacing: 5px;
+}
+
+.hero h1 span {
+    color: #d4af37;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+.hero button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    border: none;
+    background: #d4af37;
+    color: #000;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* CONTROLS */
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.controls {
+    padding: 40px 0 20px;
+}
+
+.search {
+    width: 100%;
+    padding: 16px;
+    background: #111;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 10px;
+    outline: none;
+    font-size: 16px;
+}
+
+.search:focus {
+    border-color: #d4af37;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 18px;
+}
+
+.filter {
+    padding: 11px 20px;
+    border-radius: 30px;
+    border: 1px solid #333;
+    background: #111;
+    color: white;
+    cursor: pointer;
+}
+
+.filter:hover,
+.filter.active {
+    background: #d4af37;
+    color: #000;
+    border-color: #d4af37;
+}
+
+/* CARS */
+
+.section-title {
+    margin: 35px 0 25px;
+    font-size: 30px;
+}
+
+.cars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding-bottom: 70px;
+}
+
+.card {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #d4af37;
+}
+
+.car-image {
+    height: 220px;
+    background:
+        linear-gradient(135deg, #242424, #0d0d0d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.car-image div {
+    border: 1px solid #555;
+    padding: 20px;
+    width: 85%;
+    color: #aaa;
+}
+
+.car-image strong {
+    display: block;
+    color: #d4af37;
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.category {
+    color: #d4af37;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    margin: 8px 0;
+    font-size: 20px;
+}
+
+.price {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.specs {
+    color: #999;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.details-btn,
+.add-btn {
+    flex: 1;
+    padding: 11px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.details-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid #444;
+}
+
+.add-btn {
+    background: #d4af37;
+    color: #000;
+    border: none;
+    font-weight: bold;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-box {
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 30px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #aaa;
+}
+
+.close:hover {
+    color: white;
+}
+
+.modal-image {
+    height: 280px;
+    background: linear-gradient(135deg,#292929,#0a0a0a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 25px;
+    border-radius: 10px;
+}
+
+.modal-image strong {
+    color: #d4af37;
+    font-size: 28px;
+}
+
+.modal h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.modal-price {
+    color: #d4af37;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.detail {
+    background: #191919;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.detail span {
+    display: block;
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+/* CART */
+
+.cart {
+    display: none;
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: min(420px, 100%);
+    background: #101010;
+    z-index: 3000;
+    padding: 25px;
+    border-left: 1px solid #333;
+    overflow-y: auto;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.cart-item {
+    background: #181818;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.cart-item h4 {
+    margin-bottom: 8px;
+}
+
+.remove {
+    margin-top: 8px;
+    background: transparent;
+    color: #ff5555;
+    border: none;
+    cursor: pointer;
+}
+
+.cart-total {
+    border-top: 1px solid #333;
+    margin-top: 20px;
+    padding-top: 20px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.checkout {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: #d4af37;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid #222;
+    text-align: center;
+    padding: 40px;
+    color: #777;
+}
+
+@media(max-width:700px) {
+    nav {
+        display: none;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ELITE<span>MOTORS</span></div>
+
+    <nav>
+        <a href="#cars">Voitures</a>
+        <a href="#sport">Sport</a>
+        <a href="#luxury">Luxe</a>
+        <a href="#suv">SUV</a>
+    </nav>
+
+    <button class="cart-button" onclick="openCart()">
+        🛒 Panier (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>ELITE <span>MOTORS</span></h1>
+        <p>Découvrez les voitures les plus exclusives au monde.</p>
+        <button onclick="document.getElementById('cars').scrollIntoView()">
+            DÉCOUVRIR LES VOITURES
+        </button>
+    </div>
+</section>
+
+<main class="container" id="cars">
+
+    <div class="controls">
+        <input
+            type="text"
+            class="search"
+            id="search"
+            placeholder="🔎 Rechercher une voiture..."
+            oninput="displayCars()"
+        >
+
+        <div class="filters">
+            <button class="filter active" onclick="setCategory('Tous',this)">Toutes</button>
+            <button class="filter" onclick="setCategory('Sport',this)">🏎️ Sport</button>
+            <button class="filter" onclick="setCategory('Luxe',this)">👑 Luxe</button>
+            <button class="filter" onclick="setCategory('SUV',this)">🚙 SUV</button>
+        </div>
+    </div>
+
+    <h2 class="section-title">Nos véhicules</h2>
+
+    <div class="cars-grid" id="carsGrid"></div>
+
+</main>
+
+<!-- MODAL DETAILS -->
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <span class="close" onclick="closeModal()">×</span>
+
+        <div class="modal-image">
+            <strong id="modalName"></strong>
+        </div>
+
+        <div class="category" id="modalCategory"></div>
+
+        <h2 id="modalTitle"></h2>
+
+        <div class="modal-price" id="modalPrice"></div>
+
+        <div class="detail-grid">
+            <div class="detail">
+                <span>Moteur</span>
+                <b id="modalEngine"></b>
+            </div>
+
+            <div class="detail">
+                <span>Puissance</span>
+                <b id="modalPower"></b>
+            </div>
+
+            <div class="detail">
+                <span>0–100 km/h</span>
+                <b id="modalAcceleration"></b>
+            </div>
+
+            <div class="detail">
+                <span>Vitesse maximale</span>
+                <b id="modalSpeed"></b>
+            </div>
+        </div>
+
+        <button
+            class="checkout"
+            id="modalAdd"
+        >
+            Ajouter au panier
+        </button>
+    </div>
+</div>
+
+<!-- PANIER -->
+
+<div class="cart" id="cart">
+
+    <div class="cart-header">
+        <h2>🛒 Votre panier</h2>
+        <span class="close" onclick="closeCart()">×</span>
+    </div>
+
+    <div id="cartItems"></div>
+
+    <div class="cart-total">
+        Total : <span id="cartTotal">0 €</span>
+    </div>
+
+    <button class="checkout" onclick="checkout()">
+        Passer la commande
+    </button>
+
+</div>
+
+<footer>
+    © 2026 ELITE MOTORS — Luxury Automobile Collection
+</footer>
+
+<script>
+
+const cars = [
+
+/* SPORT */
+
+{
+name:"Ferrari 296 GTB",
+category:"Sport",
+price:320000,
+engine:"V6 3.0L Twin-Turbo + électrique",
+power:"830 ch",
+acceleration:"2,9 s",
+speed:"330 km/h"
+},
+
+{
+name:"Ferrari SF90 Stradale",
+category:"Sport",
+price:450000,
+engine:"V8 4.0L Twin-Turbo + électrique",
+power:"1000 ch",
+acceleration:"2,5 s",
+speed:"340 km/h"
+},
+
+{
+name:"Lamborghini Huracán EVO",
+category:"Sport",
+price:250000,
+engine:"V10 5.2L",
+power:"640 ch",
+acceleration:"2,9 s",
+speed:"325 km/h"
+},
+
+{
+name:"Lamborghini Revuelto",
+category:"Sport",
+price:550000,
+engine:"V12 6.5L + électrique",
+power:"1015 ch",
+acceleration:"2,5 s",
+speed:"350 km/h"
+},
+
+{
+name:"Porsche 911 Turbo S",
+category:"Sport",
+price:250000,
+engine:"Flat-6 3.7L Twin-Turbo",
+power:"650 ch",
+acceleration:"2,7 s",
+speed:"330 km/h"
+},
+
+{
+name:"Porsche 911 GT3 RS",
+category:"Sport",
+price:250000,
+engine:"Flat-6 4.0L",
+power:"525 ch",
+acceleration:"3,2 s",
+speed:"296 km/h"
+},
+
+{
+name:"McLaren 750S",
+category:"Sport",
+price:330000,
+engine:"V8 4.0L Twin-Turbo",
+power:"750 ch",
+acceleration:"2,8 s",
+speed:"332 km/h"
+},
+
+{
+name:"McLaren 765LT",
+category:"Sport",
+price:380000,
+engine:"V8 4.0L Twin-Turbo",
+power:"765 ch",
+acceleration:"2,8 s",
+speed:"330 km/h"
+},
+
+{
+name:"Aston Martin Vantage",
+category:"Sport",
+price:190000,
+engine:"V8 4.0L Twin-Turbo",
+power:"665 ch",
+acceleration:"3,4 s",
+speed:"325 km/h"
+},
+
+{
+name:"Mercedes-AMG GT 63 S E Performance",
+category:"Sport",
+price:220000,
+engine:"V8 4.0L Twin-Turbo + électrique",
+power:"816 ch",
+acceleration:"2,8 s",
+speed:"320 km/h"
+},
+
+/* LUXE */
+
+{
+name:"Rolls-Royce Ghost",
+category:"Luxe",
+price:400000,
+engine:"V12 6.75L Twin-Turbo",
+power:"571 ch",
+acceleration:"4,8 s",
+speed:"250 km/h"
+},
+
+{
+name:"Rolls-Royce Phantom",
+category:"Luxe",
+price:550000,
+engine:"V12 6.75L Twin-Turbo",
+power:"571 ch",
+acceleration:"5,3 s",
+speed:"250 km/h"
+},
+
+{
+name:"Bentley Continental GT",
+category:"Luxe",
+price:300000,
+engine:"V8 4.0L Twin-Turbo",
+power:"600 ch",
+acceleration:"3,9 s",
+speed:"318 km/h"
+},
+
+{
+name:"Bentley Flying Spur",
+category:"Luxe",
+price:280000,
+engine:"W12 6.0L Twin-Turbo",
+power:"626 ch",
+acceleration:"3,8 s",
+speed:"333 km/h"
+},
+
+{
+name:"Mercedes-Maybach S 680",
+category:"Luxe",
+price:250000,
+engine:"V12 6.0L Twin-Turbo",
+power:"612 ch",
+acceleration:"4,5 s",
+speed:"250 km/h"
+},
+
+{
+name:"BMW 7 Series M760e",
+category:"Luxe",
+price:150000,
+engine:"6 cylindres 3.0L + électrique",
+power:"571 ch",
+acceleration:"4,3 s",
+speed:"250 km/h"
+},
+
+{
+name:"Porsche Panamera Turbo E-Hybrid",
+category:"Luxe",
+price:200000,
+engine:"V8 4.0L Twin-Turbo + électrique",
+power:"680 ch",
+acceleration:"3,2 s",
+speed:"314 km/h"
+},
+
+{
+name:"Maserati GranTurismo",
+category:"Luxe",
+price:200000,
+engine:"V6 3.0L Twin-Turbo",
+power:"550 ch",
+acceleration:"3,5 s",
+speed:"302 km/h"
+},
+
+{
+name:"Aston Martin DB12",
+category:"Luxe",
+price:250000,
+engine:"V8 4.0L Twin-Turbo",
+power:"680 ch",
+acceleration:"3,6 s",
+speed:"325 km/h"
+},
+
+{
+name:"Ferrari Roma",
+category:"Luxe",
+price:250000,
+engine:"V8 3.9L Twin-Turbo",
+power:"620 ch",
+acceleration:"3,4 s",
+speed:"320 km/h"
+},
+
+/* SUV */
+
+{
+name:"Lamborghini Urus SE",
+category:"SUV",
+price:260000,
+engine:"V8 4.0L Twin-Turbo + électrique",
+power:"800 ch",
+acceleration:"3,4 s",
+speed:"312 km/h"
+},
+
+{
+name:"Ferrari Purosangue",
+category:"SUV",
+price:390000,
+engine:"V12 6.5L",
+power:"725 ch",
+acceleration:"3,3 s",
+speed:"310 km/h"
+},
+
+{
+name:"Bentley Bentayga Speed",
+category:"SUV",
+price:250000,
+engine:"W12 6.0L Twin-Turbo",
+power:"635 ch",
+acceleration:"3,9 s",
+speed:"306 km/h"
+},
+
+{
+name:"Rolls-Royce Cullinan",
+category:"SUV",
+price:450000,
+engine:"V12 6.75L Twin-Turbo",
+power:"600 ch",
+acceleration:"5,2 s",
+speed:"250 km/h"
+},
+
+{
+name:"Range Rover SV",
+category:"SUV",
+price:220000,
+engine:"V8 4.4L Twin-Turbo",
+power:"615 ch",
+acceleration:"4,5 s",
+speed:"261 km/h"
+},
+
+{
+name:"Porsche Cayenne Turbo E-Hybrid",
+category:"SUV",
+price:180000,
+engine:"V8 4.0L Twin-Turbo + électrique",
+power:"739 ch",
+acceleration:"3,7 s",
+speed:"295 km/h"
+},
+
+{
+name:"Aston Martin DBX707",
+category:"SUV",
+price:240000,
+engine:"V8 4.0L Twin-Turbo",
+power:"707 ch",
+acceleration:"3,3 s",
+speed:"310 km/h"
+},
+
+{
+name:"Mercedes-AMG G 63",
+category:"SUV",
+price:200000,
+engine:"V8 4.0L Twin-Turbo",
+power:"585 ch",
+acceleration:"4,4 s",
+speed:"220 km/h"
+},
+
+{
+name:"BMW XM",
+category:"SUV",
+price:180000,
+engine:"V8 4.4L Twin-Turbo + électrique",
+power:"653 ch",
+acceleration:"4,3 s",
+speed:"270 km/h"
+},
+
+{
+name:"Maserati Grecale Trofeo",
+category:"SUV",
+price:120000,
+engine:"V6 3.0L Twin-Turbo",
+power:"530 ch",
+acceleration:"3,8 s",
+speed:"285 km/h"
+}
+
+];
+
+let selectedCategory = "Tous";
+let cart = [];
+let selectedCar = null;
+
+
+/* AFFICHER LES VOITURES */
+
+function displayCars() {
+
+    const grid = document.getElementById("carsGrid");
+
+    const search =
+        document.getElementById("search").value.toLowerCase();
+
+    const filtered = cars.filter(car => {
+
+        const categoryOK =
+            selectedCategory === "Tous" ||
+            car.category === selectedCategory;
+
+        const searchOK =
+            car.name.toLowerCase().includes(search);
+
+        return categoryOK && searchOK;
+    });
+
+    grid.innerHTML = "";
+
+    if(filtered.length === 0) {
+        grid.innerHTML = `
+            <p style="color:#aaa">
+                Aucune voiture trouvée.
+            </p>
+        `;
+        return;
+    }
+
+    filtered.forEach((car,index) => {
+
+        const realIndex = cars.indexOf(car);
+
+        grid.innerHTML += `
+
+        <article class="card">
+
+            <div class="car-image">
+                <div>
+                    <strong>${car.name}</strong>
+                    <small>PHOTO EXACTE DU MODÈLE À AJOUTER</small>
+                </div>
+            </div>
+
+            <div class="card-content">
+
+                <div class="category">
+                    ${car.category}
+                </div>
+
+                <h3>${car.name}</h3>
+
+                <div class="price">
+                    ${car.price.toLocaleString()} €
+                </div>
+
+                <div class="specs">
+                    ${car.power} • ${car.acceleration}
+                    <br>
+                    ${car.speed}
+                </div>
+
+                <div class="card-buttons">
+
+                    <button
+                        class="details-btn"
+                        onclick="openDetails(${realIndex})">
+                        Détails
+                    </button>
+
+                    <button
+                        class="add-btn"
+                        onclick="addToCart(${realIndex})">
+                        + Panier
+                    </button>
+
+                </div>
+
+            </div>
+
+        </article>
+        `;
+    });
+}
+
+
+/* FILTRE */
+
+function setCategory(category,button) {
+
+    selectedCategory = category;
+
+    document
+        .querySelectorAll(".filter")
+        .forEach(btn => btn.classList.remove("active"));
+
+    button.classList.add("active");
+
+    displayCars();
+}
+
+
+/* DETAILS */
+
+function openDetails(index) {
+
+    const car = cars[index];
+
+    selectedCar = index;
+
+    document.getElementById("modalName").textContent = car.name;
+    document.getElementById("modalTitle").textContent = car.name;
+    document.getElementById("modalCategory").textContent = car.category;
+    document.getElementById("modalPrice").textContent =
+        car.price.toLocaleString() + " €";
+
+    document.getElementById("modalEngine").textContent = car.engine;
+    document.getElementById("modalPower").textContent = car.power;
+    document.getElementById("modalAcceleration").textContent = car.acceleration;
+    document.getElementById("modalSpeed").textContent = car.speed;
+
+    document.getElementById("modalAdd").onclick =
+        () => addToCart(index);
+
+    document.getElementById("modal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("modal").style.display = "none";
+}
+
+
+/* PANIER */
+
+function addToCart(index) {
+
+    const car = cars[index];
+
+    cart.push(car);
+
+    updateCart();
+
+    alert(car.name + " a été ajouté au panier.");
+
+    closeModal();
+}
+
+function removeFromCart(index) {
+
+    cart.splice(index,1);
+
+    updateCart();
+}
+
+function updateCart() {
+
+    document.getElementById("cartCount").textContent =
+        cart.length;
+
+    const items =
+        document.getElementById("cartItems");
+
+    items.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach((car,index) => {
+
+        total += car.price;
+
+        items.innerHTML += `
+
+        <div class="cart-item">
+
+            <h4>${car.name}</h4>
+
+            <p>
+                ${car.price.toLocaleString()} €
+            </p>
+
+            <button
+                class="remove"
+                onclick="removeFromCart(${index})">
+                Supprimer
+            </button>
+
+        </div>
+
+        `;
+    });
+
+    document.getElementById("cartTotal").textContent =
+        total.toLocaleString() + " €";
+}
+
+function openCart() {
+    document.getElementById("cart").style.display = "block";
+}
+
+function closeCart() {
+    document.getElementById("cart").style.display = "none";
+}
+
+
+/* COMMANDE */
+
+function checkout() {
+
+    if(cart.length === 0) {
+        alert("Votre panier est vide.");
+        return;
+    }
+
+    alert(
+        "Commande simulée !\n\n" +
+        "Aucun paiement réel n'est effectué."
+    );
+}
+
+
+/* INITIALISATION */
+
+displayCars();
+
+</script>
+
+</body>
+</html>
